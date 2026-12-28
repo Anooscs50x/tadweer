@@ -18,7 +18,17 @@ php artisan serve
 
 على Linux أو Mac استخدم `cp` بدل `copy`. بعدها افتح http://127.0.0.1:8000
 
-لا تحتاج الواجهات الحالية إلى قاعدة بيانات. من مرحلة Migrations أنشئ قاعدة MySQL باسم `tadweer`.
+## قاعدة البيانات
+
+شغّل MySQL، ثم أنشئ الجداول مع البيانات التجريبية:
+
+```bash
+php artisan migrate --seed
+```
+
+إذا لم تكن قاعدة `tadweer` موجودة فسيعرض Laravel إنشاءها. ولإعادة البناء من الصفر (يحذف كل البيانات): `php artisan migrate:fresh --seed`
+
+حسابات تجريبية بكلمة المرور `password`: المشرف `admin@tadweer.test`، والعارض `owner1@tadweer.test`، والزبون `customer1@tadweer.test`.
 
 ## الصفحات
 
@@ -34,6 +44,6 @@ php artisan serve
 
 ## الوضع الحالي
 
-مرحلة الواجهات. البيانات تجريبية من `config/demo.php`، والنماذج تتحقق من المدخلات في المتصفح دون حفظ.
+الواجهات، والـ Migrations، والـ Models، والـ Seeders جاهزة. ما زالت الصفحات تعرض بيانات `config/demo.php`، وتُربط بقاعدة البيانات في مرحلة الـ Controllers.
 
 وثائق المشروع في مجلد `docs`: متطلبات SRS، ومخطط ERD، وتقسيم المهام.

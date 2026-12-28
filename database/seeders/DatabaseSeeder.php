@@ -16,8 +16,11 @@ class DatabaseSeeder extends Seeder
             CitySeeder::class,
             CategorySeeder::class,
             AddressSeeder::class,
+            WantedItemSeeder::class,
             MaterialSeeder::class,
             MaterialImageSeeder::class,
+            OrderSeeder::class,
+            ReviewSeeder::class,
         ]);
     }
 }
